@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ASCII Pixel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>ASCII<span>PIXEL</span></h1>
+            <p>Every pixel tells a story.</p>
+        </header>
+
+        <section class="player">
+
+            <video id="sourceVideo"
+                   src="{{ url_for('video') }}"
+                   preload="auto"
+                   muted
+                   playsinline
+                   loop>
+            </video>
+
+            <canvas id="asciiCanvas"></canvas>
+
+            <div id="status">Loading video...</div>
+
+        </section>
+
+        <section class="controls">
+
+            <div class="progress-container">
+
+                <span id="currentTime">00:00</span>
+
+                <input type="range"
+                       id="progress"
+                       min="0"
+                       max="1000"
+                       value="0"
+                       aria-label="Playback progress">
+
+                <span id="duration">00:00</span>
+
+            </div>
+
+            <div class="button-group">
+
+                <button id="playBtn">▶ Play</button>
+
+                <button id="pauseBtn">⏸ Pause</button>
+
+                <button id="restartBtn">↻ Restart</button>
+
+                <label class="upload-btn">
+                    Upload Video
+
+                    <input type="file"
+                           id="videoUpload"
+                           accept="video/*"
+                           hidden>
+                </label>
+
+            </div>
+
+            <div class="settings">
+
+                <div class="setting">
+
+                    <label for="resolution">
+                        ASCII Resolution
+                    </label>
+
+                    <span id="resolutionValue">
+                        110 columns
+                    </span>
+
+                    <input type="range"
+                           id="resolution"
+                           min="30"
+                           max="200"
+                           value="110">
+
+                </div>
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox"
+                               id="colorMode"
+                               checked>
+
+                        RGB Colors
+                    </label>
+
+                    <label>
+                        <input type="checkbox"
+                               id="loopMode"
+                               checked>
+
+                        Loop Video
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            ASCII Pixel · Real-time ASCII video renderer
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
