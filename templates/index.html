@@ -4,128 +4,141 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
 
     <title>ASCII Pixel</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}?v=5"
+    >
 </head>
 
 <body>
 
-    <main class="container">
+    <!-- =========================
+         VIDEO GALLERY
+    ========================== -->
 
-        <header>
-            <h1>ASCII<span>PIXEL</span></h1>
-            <p>Every pixel tells a story.</p>
-        </header>
+    <main id="gallery" class="gallery">
 
-        <section class="player">
+        {% for video in videos %}
 
-            <video id="sourceVideo"
-                   src="{{ url_for('video') }}"
-                   preload="auto"
-                   muted
-                   playsinline
-                   loop>
-            </video>
+        <button
+            type="button"
+            class="video-card"
+            data-video-id="{{ video.id }}"
+            data-src="{{ url_for('video', video_id=video.id) }}"
+            aria-label="Play {{ video.name }}"
+        >
 
-            <canvas id="asciiCanvas"></canvas>
+            <canvas
+                class="thumbnail"
+                width="480"
+                height="480"
+            ></canvas>
 
-            <div id="status">Loading video...</div>
+            <span class="thumbnail-error" hidden>
+                Video unavailable
+            </span>
 
-        </section>
+        </button>
 
-        <section class="controls">
-
-            <div class="progress-container">
-
-                <span id="currentTime">00:00</span>
-
-                <input type="range"
-                       id="progress"
-                       min="0"
-                       max="1000"
-                       value="0"
-                       aria-label="Playback progress">
-
-                <span id="duration">00:00</span>
-
-            </div>
-
-            <div class="button-group">
-
-                <button id="playBtn">▶ Play</button>
-
-                <button id="pauseBtn">⏸ Pause</button>
-
-                <button id="restartBtn">↻ Restart</button>
-
-                <label class="upload-btn">
-                    Upload Video
-
-                    <input type="file"
-                           id="videoUpload"
-                           accept="video/*"
-                           hidden>
-                </label>
-
-            </div>
-
-            <div class="settings">
-
-                <div class="setting">
-
-                    <label for="resolution">
-                        ASCII Resolution
-                    </label>
-
-                    <span id="resolutionValue">
-                        110 columns
-                    </span>
-
-                    <input type="range"
-                           id="resolution"
-                           min="30"
-                           max="200"
-                           value="110">
-
-                </div>
-
-                <div class="options">
-
-                    <label>
-                        <input type="checkbox"
-                               id="colorMode"
-                               checked>
-
-                        RGB Colors
-                    </label>
-
-                    <label>
-                        <input type="checkbox"
-                               id="loopMode"
-                               checked>
-
-                        Loop Video
-                    </label>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <footer>
-            ASCII Pixel · Real-time ASCII video renderer
-        </footer>
+        {% endfor %}
 
     </main>
 
-    <script src="{{ url_for('static', filename='script.js') }}">
-    </script>
+
+    <!-- =========================
+         FULL-SCREEN ASCII PLAYER
+    ========================== -->
+
+    <section
+        id="player"
+        class="player"
+        aria-label="ASCII video player"
+        hidden
+    >
+
+        <!-- Original video is only used for processing and audio -->
+
+        <video
+            id="sourceVideo"
+            preload="auto"
+            playsinline
+            loop
+            aria-hidden="true"
+            style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;"
+        ></video>
+
+
+        <!-- ASCII rendered output -->
+
+        <canvas id="asciiCanvas"></canvas>
+
+
+        <!-- Back button -->
+
+        <button
+            type="button"
+            id="backBtn"
+            class="back-button"
+            aria-label="Back to homepage"
+        >
+
+            <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M15 18L9 12L15 6"/>
+            </svg>
+
+        </button>
+
+
+        <!-- RGB / Monochrome switch -->
+
+        <button
+            type="button"
+            id="colorToggle"
+            class="color-toggle"
+            role="switch"
+            aria-checked="true"
+            aria-label="RGB color mode"
+        >
+
+            <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+            </span>
+
+        </button>
+
+
+        <!-- Only displayed when an error occurs -->
+
+        <p
+            id="playerStatus"
+            role="status"
+            hidden
+        ></p>
+
+    </section>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}?v=5"
+        defer
+    ></script>
 
 </body>
 

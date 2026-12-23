@@ -1,0 +1,409 @@
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    background: #000000;
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+
+    overflow: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font: inherit;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 2px solid #74aaa0;
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   HOME GALLERY
+======================================== */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-content: center;
+
+    gap: 14px;
+    padding: 14px;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow-y: auto;
+
+    background: #000000;
+}
+
+
+/* ========================================
+   VIDEO THUMBNAILS
+======================================== */
+
+.video-card {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+
+    background: #000000;
+
+    border: 1px solid #242424;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.video-card:active {
+    transform: scale(0.98);
+}
+
+.thumbnail {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: #000000;
+}
+
+.thumbnail-error {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #777777;
+
+    font-size: 12px;
+}
+
+@media (hover: hover) {
+
+    .video-card:hover {
+        border-color: #777777;
+
+        transform: translateY(-4px);
+    }
+
+}
+
+
+/* ========================================
+   FULL-SCREEN PLAYER
+======================================== */
+
+.player {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    background: #000000;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+#asciiCanvas {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background: #000000;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   HIDE ORIGINAL VIDEO
+======================================== */
+
+#sourceVideo {
+    position: absolute;
+
+    width: 1px !important;
+    height: 1px !important;
+
+    opacity: 0 !important;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.back-button {
+    position: absolute;
+
+    top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    color: #eeeeee;
+
+    background: rgba(20, 20, 20, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 50%;
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+    z-index: 1000;
+}
+
+.back-button:hover {
+    background: rgba(60, 60, 60, 0.85);
+}
+
+.back-button:active {
+    transform: scale(0.95);
+}
+
+.back-button svg {
+    display: block;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   COLOR MODE TOGGLE
+======================================== */
+
+.color-toggle {
+    position: absolute;
+
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 44px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    z-index: 1000;
+}
+
+.toggle-track {
+    position: relative;
+
+    display: block;
+
+    width: 50px;
+    height: 28px;
+
+    background: #292929;
+
+    border: 1px solid #555555;
+    border-radius: 50px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.toggle-thumb {
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 20px;
+    height: 20px;
+
+    background: #e8e8e8;
+
+    border-radius: 50%;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.25s ease;
+}
+
+
+/* RGB enabled */
+
+.color-toggle[aria-checked="true"] .toggle-track {
+    background: #477b74;
+
+    border-color: #64928b;
+}
+
+.color-toggle[aria-checked="true"] .toggle-thumb {
+    transform: translateX(22px);
+}
+
+
+/* ========================================
+   PLAYBACK STATUS
+======================================== */
+
+#playerStatus {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    max-width: 85%;
+
+    padding: 12px 18px;
+
+    color: #dddddd;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    pointer-events: none;
+
+    z-index: 1001;
+}
+
+
+/* ========================================
+   TABLET AND MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .video-card {
+        border-radius: 14px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gallery {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .video-card {
+        border-radius: 12px;
+    }
+
+    .back-button {
+        left: max(10px, env(safe-area-inset-left));
+    }
+
+    .color-toggle {
+        right: max(10px, env(safe-area-inset-right));
+    }
+
+}
+
+@media (max-height: 500px) {
+
+    .gallery {
+        align-content: start;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}
