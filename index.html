@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ASCII Pixel</title>
+    <link rel="stylesheet" href="./static/style.css?v=6">
+</head>
+<body>
+
+    <main id="gallery" class="gallery"></main>
+
+    <section id="player" class="player" hidden>
+
+        <video id="sourceVideo"
+               preload="auto"
+               playsinline
+               loop
+               style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+        </video>
+
+        <canvas id="asciiCanvas"></canvas>
+
+        <button id="backBtn" class="back-button" aria-label="Back to homepage">
+            <svg width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M15 18L9 12L15 6"/>
+            </svg>
+        </button>
+
+        <button id="colorToggle"
+                class="color-toggle"
+                role="switch"
+                aria-checked="true"
+                aria-label="RGB color mode">
+            <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+            </span>
+        </button>
+
+        <p id="playerStatus" role="status" hidden></p>
+
+    </section>
+
+    <script>
+        const galleryContainer = document.getElementById("gallery");
+
+        for (let i = 1; i <= 8; i++) {
+            const card = document.createElement("button");
+
+            card.type = "button";
+            card.className = "video-card";
+            card.dataset.videoId = i;
+            card.dataset.src = "./eye" + i + ".mp4";
+            card.setAttribute("aria-label", "Play video " + i);
+
+            card.innerHTML = `
+                <canvas class="thumbnail" width="480" height="480"></canvas>
+                <span class="thumbnail-error" hidden>Video unavailable</span>
+            `;
+
+            galleryContainer.appendChild(card);
+        }
+    </script>
+
+    <script src="./static/script.js?v=6" defer></script>
+
+</body>
+</html>
