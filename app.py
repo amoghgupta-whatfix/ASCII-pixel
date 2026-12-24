@@ -6,10 +6,14 @@ app = Flask(__name__)
 BASE_DIR = Path(__file__).resolve().parent
 
 VIDEOS = [
-    {"id": 1, "name": "Eye", "file": "eye.mp4"},
-    {"id": 2, "name": "Eclipse", "file": "eclipse.mp4"},
-    {"id": 3, "name": "Wave", "file": "wave.mp4"},
-    {"id": 4, "name": "Jellyfish", "file": "jellyfish.mp4"}
+    {"id": 1, "name": "Eye", "file": "eye1.mp4"},
+    {"id": 2, "name": "Eclipse", "file": "eye2.mp4"},
+    {"id": 3, "name": "Wave", "file": "eye3.mp4"},
+    {"id": 4, "name": "Jellyfish", "file": "eye4.mp4"},
+    {"id": 5, "name": "Eye", "file": "eye5.mp4"},
+    {"id": 6, "name": "Eclipse", "file": "eye6.mp4"},
+    {"id": 7, "name": "Wave", "file": "eye7.mp4"},
+    {"id": 8, "name": "Jellyfish", "file": "eye8.mp4"}
 ]
 
 
